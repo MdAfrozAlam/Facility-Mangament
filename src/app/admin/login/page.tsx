@@ -8,8 +8,6 @@ import Footer from "@/app/components/footer/Footer";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { loginSchema } from "../../schemas/loginSchema";
-import { login } from "@/app/services/auth/authService";
-import { storage } from "@/app/utils/storage/storage";
 import {
   BarChart3,
   BriefcaseBusiness,
@@ -21,12 +19,9 @@ import {
   ShieldCheck,
   UsersRound,
   ArrowRight,
-  CircleAlert,
-  LoaderCircle,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import axios from "axios";
 
 /*
 declare global {
@@ -77,14 +72,11 @@ const features = [
 ];
 
 export default function AdminLogin() {
-  const [loading, setLoading] = useState(false);
-  const [authError, setAuthError] = useState("");
   const {
     register,
     setValues,
     trigger,
-    handleSubmit,
-    formState: { errors, isValid },
+    formState: { errors },
   } = useForm({
     resolver: zodResolver(loginSchema), mode: "onChange",
   });
@@ -149,56 +141,6 @@ export default function AdminLogin() {
   }, [isRecaptchaScriptLoaded]);
   */
 
- async function onSubmit(data: any) {
-  // if (!captchaToken) {
-  //   setAuthError("Please complete the CAPTCHA.");
-  //   return;
-  // }
-   
-
-  setAuthError("");
-  setLoading(true);
-
-  try {
-    const response = await login({
-      username: data.username,
-      password: data.password,
-    });
-
-    console.log("Login response:", response);
-
-    if (response.status === 200) {
-      console.log("Login successful");
-
-      // Later:
-      // storage.setToken(response.data.token);
-      // storage.setUser(response.data.user);
-      const tenantId = response.data?.tenantId;
-      sessionStorage.setItem("tenantId", tenantId);
-
-      router.push("/admin/dashboard");
-    }
-  } catch (error: unknown) {
-    console.error("Login failed:", error);
-
-    if (axios.isAxiosError(error)) {
-      router.push("/admin/dashboard");
-      const message =
-        error.response?.data?.message ||
-        error.response?.data?.error ||
-        "Invalid username or password. Please try again.";
-
-      setAuthError(message);
-    } else if (error instanceof Error) {
-      setAuthError(error.message);
-    } else {
-      setAuthError("An error occurred during login.");
-    }
-  } finally {
-    setLoading(false);
-  }
-}
-
   return (
     <main>
       <div className="login-page">
@@ -215,14 +157,14 @@ export default function AdminLogin() {
                 <p>Sign in to your account to continue</p>
               </div>
 
-              {authError && (
-                <div className="login-alert" role="alert">
-                  <CircleAlert size={18} aria-hidden="true" />
-                  <span>{authError}</span>
-                </div>
-              )}
-
-              <form noValidate className="login-form" onSubmit={handleSubmit(onSubmit)}>
+              <form
+                noValidate
+                className="login-form"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  router.push("/admin/dashboard");
+                }}
+              >
                 <div className="login-field">
                   <label htmlFor="username">Username</label>
                   <div className={`login-control${errors.username ? " has-error" : ""}`}>
@@ -300,20 +242,9 @@ export default function AdminLogin() {
                 <button
                   type="submit"
                   className="login-btn"
-                  disabled={loading || !isValid}
-                  aria-busy={loading}
                 >
-                  {loading ? (
-                    <>
-                      <LoaderCircle className="login-spinner" size={20} aria-hidden="true" />
-                      Signing in…
-                    </>
-                  ) : (
-                    <>
-                      Sign in
-                      <ArrowRight size={20} aria-hidden="true" />
-                    </>
-                  )}
+                  Sign in
+                  <ArrowRight size={20} aria-hidden="true" />
                 </button>
               </form>
 
