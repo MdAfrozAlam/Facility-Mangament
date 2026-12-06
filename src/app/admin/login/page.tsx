@@ -2,7 +2,7 @@
 "use client";
 import "./page.css";
 import Image from "next/image";
-import Script from "next/script";
+// import Script from "next/script";
 import qydra from "../../assets/img/qydra.png";
 import Footer from "@/app/components/footer/Footer";
 import { useForm } from "react-hook-form";
@@ -25,9 +25,10 @@ import {
   LoaderCircle,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import axios from "axios";
 
+/*
 declare global {
   interface Window {
     grecaptcha?: {
@@ -45,6 +46,7 @@ declare global {
 }
 
 const recaptchaSiteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
+*/
 
 // Same modules and icons as the admin sidebar.
 const features = [
@@ -95,6 +97,7 @@ export default function AdminLogin() {
   },[])
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
+  /*
   const [captchaToken, setCaptchaToken] = useState("");
   const [isRecaptchaScriptLoaded, setIsRecaptchaScriptLoaded] = useState(false);
   const captchaContainerRef = useRef<HTMLDivElement>(null);
@@ -144,6 +147,7 @@ export default function AdminLogin() {
       }
     };
   }, [isRecaptchaScriptLoaded]);
+  */
 
  async function onSubmit(data: any) {
   // if (!captchaToken) {
@@ -172,13 +176,13 @@ export default function AdminLogin() {
       const tenantId = response.data?.tenantId;
       sessionStorage.setItem("tenantId", tenantId);
 
-      router.push("/admin/core/organization");
+      router.push("/admin/dashboard");
     }
   } catch (error: unknown) {
     console.error("Login failed:", error);
 
     if (axios.isAxiosError(error)) {
-      router.push("/admin/core/organization");
+      router.push("/admin/dashboard");
       const message =
         error.response?.data?.message ||
         error.response?.data?.error ||

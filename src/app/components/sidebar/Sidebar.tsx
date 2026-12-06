@@ -34,6 +34,8 @@ import {
   MapPinned,
   Package,
   Tags,
+  Truck,
+  Wallet,
   UsersRound,
   ShieldCheck,
   Contact,
@@ -201,6 +203,8 @@ const menuItems: MenuItem[] = [
         children: [
           { title: "Accounts", icon: Building, path: "/admin/core/administration/accounts" },
           { title: "Projects", icon: FolderKanban, path: "/admin/core/administration/projects" },
+          { title: "Cost Center", icon: Wallet, path: "/admin/core/administration/cost-center" },
+          { title: "Vendors", icon: Truck, path: "/admin/core/administration/vendors" },
         ],
       },
       { title: "Organization", icon: Building2, path: "/admin/core/organization" },

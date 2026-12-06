@@ -94,7 +94,7 @@ const toRow = (organization) => {
 // Add already goes through POST /organizations. List, edit and delete still use
 // dummy data from data/organizations.js until those APIs are ready.
 // Set to false to read and write everything through organizationService.
-const USE_MOCK_DATA = false;
+const USE_MOCK_DATA = true;
 
 const fetchOrganizations = async () => {
   if (USE_MOCK_DATA) return mockOrganizations.map(toRow);
